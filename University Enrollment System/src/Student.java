@@ -17,7 +17,7 @@ public class Student extends Person {
     public List<String> getEnrolledCourses() {
         return enrolledCourses;
     }
-    public void enrollCourse(Course course, int enrolledCount)
+    public void enrollStudent(Course course, int enrolledCount)
             throws CourseFullException {
 
         if (enrolledCount >= course.getCapacity()) {
