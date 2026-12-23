@@ -1,0 +1,5 @@
+2026-12-23 23:36:18 INFO  org.example.Main - User selected Add Student
+2026-12-23 23:36:39 INFO  org.example.StudentDAO - Student added successfully. ID: 103
+2026-12-23 23:40:54 INFO  org.example.Main - User selected Remove Student
+2026-12-23 23:40:57 INFO  org.example.StudentDAO - Student deleted successfully. ID: 103
+2026-12-23 23:41:04 INFO  org.example.Main - User selected Quit
