@@ -2,6 +2,7 @@ package org.example;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.example.Exception.StudentNotFound;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -39,6 +40,7 @@ public class StudentDAO {
 
             if (rows == 0) {
                 logger.warn("Student not found. ID: {}", student_id);
+                throw new  StudentNotFound("Student not found. ID: " + student_id);
             } else {
                 logger.info("Student deleted successfully. ID: {}", student_id);
             }
@@ -55,7 +57,7 @@ public class StudentDAO {
             if (!ps.executeQuery().next()) {
                 logger.warn("Student not found for update. ID: {}",
                         student.getStudent_id());
-                throw new SQLException("Student not found");
+                throw new StudentNotFound("Student not found with ID: " + student.getStudent_id());
             }
             ps  = con.prepareStatement(updateQuery);
             ps.setString(1, student.getName());
